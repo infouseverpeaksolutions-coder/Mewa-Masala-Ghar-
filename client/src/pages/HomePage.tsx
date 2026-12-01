@@ -93,6 +93,7 @@ export const HomePage: React.FC = () => {
       slug.includes('makhana') || catName.includes('makhana') || prodName.includes('makhana') ||
       slug.includes('seed') || catName.includes('seed') || prodName.includes('seed') || prodName.includes('chia') || prodName.includes('flax') ||
       slug.includes('aata') || catName.includes('aata') || slug.includes('flour') || catName.includes('flour') || prodName.includes('aata') || prodName.includes('flour') ||
+      slug.includes('sandhana') || catName.includes('sandhana') || slug.includes('grocery') || catName.includes('grocery') ||
       slug.includes('baby') || catName.includes('baby') || slug.includes('care') || catName.includes('care')
     ) {
       return false;
@@ -134,6 +135,7 @@ export const HomePage: React.FC = () => {
       slug.includes('makhana') || catName.includes('makhana') || prodName.includes('makhana') ||
       slug.includes('dry-fruit') || catName.includes('dry fruit') ||
       slug.includes('aata') || catName.includes('aata') || slug.includes('flour') || catName.includes('flour') ||
+      slug.includes('sandhana') || catName.includes('sandhana') || slug.includes('grocery') || catName.includes('grocery') ||
       slug.includes('baby') || catName.includes('baby') || slug.includes('care') || catName.includes('care')
     ) {
       return false;
@@ -154,7 +156,7 @@ export const HomePage: React.FC = () => {
     );
   };
 
-  const isStrictlyAataa = (p: any) => {
+  const isStrictlySandhana = (p: any) => {
     const slug = (p.category?.slug || '').toLowerCase();
     const catName = (p.category?.name || '').toLowerCase();
     const prodName = (p.name || '').toLowerCase();
@@ -172,6 +174,14 @@ export const HomePage: React.FC = () => {
     }
 
     return (
+      slug.includes('sandhana') ||
+      catName.includes('sandhana') ||
+      slug.includes('grocery') ||
+      catName.includes('grocery') ||
+      prodName.includes('sandhana') ||
+      prodName.includes('papad') ||
+      prodName.includes('achaar') ||
+      prodName.includes('pickle') ||
       slug.includes('aata') ||
       catName.includes('aata') ||
       slug.includes('flour') ||
@@ -201,9 +211,9 @@ export const HomePage: React.FC = () => {
       return allFoodsData.filter(isStrictlySeed).slice(0, 7);
     }
     if (seedsAataaFilter === 'aataa') {
-      return allFoodsData.filter(isStrictlyAataa).slice(0, 7);
+      return allFoodsData.filter(isStrictlySandhana).slice(0, 7);
     }
-    return allFoodsData.filter((p: any) => isStrictlySeed(p) || isStrictlyAataa(p)).slice(0, 7);
+    return allFoodsData.filter((p: any) => isStrictlySeed(p) || isStrictlySandhana(p)).slice(0, 7);
   }, [allFoodsData, seedsAataaFilter]);
 
   // Bestsellers: DB bestsellers or supplemented by foods catalog
@@ -464,11 +474,11 @@ export const HomePage: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
           <div>
             <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#1F4D2E] dark:text-[#8ED9A0] tracking-tight flex items-center gap-1.5">
-              <span>Seeds & Aataa</span>
+              <span>Seeds & Sandhana</span>
               <SectionLeaf className="w-4 h-4 text-[#2F5D3A] dark:text-[#8ED9A0]" color="#2F5D3A" />
             </h2>
             <p className="text-xs sm:text-[13px] text-[#7A6B58] dark:text-[#C5BCAD] mt-0.5">
-              100% natural raw super seeds and fresh traditional stone-chakki ground flours.
+              100% natural raw super seeds and authentic sandhana & grocery essentials.
             </p>
           </div>
 
@@ -503,7 +513,7 @@ export const HomePage: React.FC = () => {
                     : 'text-[#7A6B58] hover:text-[#1F4D2E] dark:text-[#C5BCAD] dark:hover:text-white'
                 }`}
               >
-                Specialty Aataa
+                Sandhana (Grocery)
               </button>
             </div>
 
@@ -527,7 +537,7 @@ export const HomePage: React.FC = () => {
           <div className="text-center py-8 px-4 bg-[#FAF6EC] dark:bg-[#18221B] rounded-2xl border border-dashed border-[#E6DEC8] dark:border-[#2A3B2F]">
             <Package className="w-8 h-8 text-[#D9A441] mx-auto mb-2 opacity-70" />
             <p className="font-serif font-bold text-sm text-[#1F4D2E] dark:text-[#8ED9A0]">No items found in this section</p>
-            <p className="text-xs text-[#8C7B65] mt-1">Uploaded seed and flour items from the Admin Panel will appear here.</p>
+            <p className="text-xs text-[#8C7B65] mt-1">Uploaded seed and sandhana (grocery) items from the Admin Panel will appear here.</p>
           </div>
         ) : (
           <div
@@ -536,7 +546,7 @@ export const HomePage: React.FC = () => {
                 ? 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-7'
                 : seedsAataaFilter === 'seeds'
                 ? 'grid-cols-2 sm:grid-cols-3 md:grid-cols-5'
-                : 'grid-cols-1 sm:grid-cols-2 max-w-2xl mx-auto'
+                : 'grid-cols-2 sm:grid-cols-3 md:grid-cols-5'
             }`}
           >
             {filteredSeedsAataa.map((prod: any) => (

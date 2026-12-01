@@ -45,7 +45,7 @@ async function main() {
       { key: 'tagline', value: 'Pure Indian Goodness, Rooted in Tradition', group: 'general' },
       { key: 'phone', value: '+91 70717 04506, +91 94603 02825', group: 'contact' },
       { key: 'email', value: 'mewamasalaghar26@gmail.com', group: 'contact' },
-      { key: 'address', value: 'HANWANT COLONY GANDHIPURA BALOTRA (RAJASTHAN) -344022', group: 'contact' },
+      { key: 'address', value: 'Sukh Santi Tower, Bhajpa Festival Ke Pass, Manali Fashion Road', group: 'contact' },
       { key: 'business_hours', value: 'Monday to Saturday: 9:00 AM – 8:00 PM IST', group: 'contact' },
       { key: 'whatsapp_number', value: '+917071704506', group: 'contact' },
       { key: 'gstin', value: '08BVFPR9012N1Z0', group: 'compliance' },

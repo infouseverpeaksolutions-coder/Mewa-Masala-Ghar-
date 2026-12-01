@@ -79,7 +79,7 @@ export const sendVerificationEmail = async (to: string, name: string, token: str
       </div>
       <div style="text-align: center; margin-top: 24px; color: #8C7B65; font-size: 12px;">
         <p style="margin: 4px 0;">FSSAI Lic. No.: ${ENV.COMPANY_FSSAI} • GSTIN: ${ENV.COMPANY_GSTIN}</p>
-        <p style="margin: 4px 0;">JAGRITI TRADING COMPANY ( MEWAMASALAGHAR) • HANWANT COLONY GANDHIPURA Balotra -344022</p>
+        <p style="margin: 4px 0;">JAGRITI TRADING COMPANY ( MEWAMASALAGHAR) • ${ENV.COMPANY_ADDRESS}</p>
       </div>
     </div>
   `;

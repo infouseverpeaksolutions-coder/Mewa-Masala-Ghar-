@@ -27,7 +27,7 @@ const DEFAULT_FOOD_CATEGORIES = [
   { id: 'cat-seeds', name: 'Seeds', slug: 'seeds' },
   { id: 'cat-makhana', name: 'Makhana', slug: 'makhana' },
   { id: 'cat-spices', name: 'Spices', slug: 'spices' },
-  { id: 'cat-aataa', name: 'Aataa (Flour)', slug: 'aataa-flour' },
+  { id: 'cat-sandhana', name: 'Sandhana (Grocery)', slug: 'sandhana-grocery' },
 ];
 
 const DEFAULT_JIMMI_CATEGORIES = [
@@ -276,11 +276,11 @@ export const Navbar: React.FC<{ onOpenAuth: () => void }> = ({ onOpenAuth }) => 
                     Spices
                   </Link>
                   <Link
-                    to="/shop?category=aataa-flour"
+                    to="/shop?category=sandhana-grocery"
                     onClick={() => setShopDropdownOpen(false)}
                     className="block px-4 py-2 text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-[#FAF6EC] dark:hover:bg-[#202E24] hover:text-[#1F4D2E] dark:hover:text-[#8ED9A0]"
                   >
-                    Aataa (Flour)
+                    Sandhana (Grocery)
                   </Link>
                   <div className="border-t border-gray-100 dark:border-gray-800 my-1" />
                   <Link
@@ -594,11 +594,11 @@ export const Navbar: React.FC<{ onOpenAuth: () => void }> = ({ onOpenAuth }) => 
               Spices
             </Link>
             <Link
-              to="/shop?category=aataa-flour"
+              to="/shop?category=sandhana-grocery"
               onClick={() => setMobileMenuOpen(false)}
               className="p-2.5 bg-white dark:bg-[#18221B] rounded-xl text-center text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-[#1F2E23] border border-[#E7E0D0] dark:border-[#2A3B2F]"
             >
-              Aataa (Flour)
+              Sandhana (Grocery)
             </Link>
             <Link
               to="/jimmi-jaggu"

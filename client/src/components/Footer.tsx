@@ -134,8 +134,8 @@ export const Footer: React.FC = () => {
                 <li className="flex items-start gap-2">
                   <MapPin className="w-3.5 h-3.5 text-[#D9A441] shrink-0 mt-0.5" />
                   <div className="leading-tight text-white/80">
-                    <span className="font-semibold block text-white/95">JAGRITI TRADING COMPANY ( MEWAMASALAGHAR)</span>
-                    <span className="text-white/70 block mt-0.5">HANWANT COLONY GANDHIPURA Balotra -344022</span>
+                    <span className="font-semibold block text-white/95">{settings.company_name || 'JAGRITI TRADING COMPANY ( MEWAMASALAGHAR)'}</span>
+                    <span className="text-white/70 block mt-0.5">{settings.address || 'Sukh Santi Tower, Bhajpa Festival Ke Pass, Manali Fashion Road'}</span>
                   </div>
                 </li>
               </ul>
@@ -150,7 +150,7 @@ export const Footer: React.FC = () => {
                 <BrandLogoBadge size="md" className="brightness-110" />
               </Link>
               <p className="text-xs text-emerald-100/80 leading-relaxed">
-                Pure, unadulterated dry fruits, cold-ground spices, guilt-free roasted snacks and authentic stone-ground flours.
+                Pure, unadulterated dry fruits, cold-ground spices, guilt-free roasted snacks and authentic sandhana & grocery essentials.
               </p>
               <div className="text-[11px] text-[#D9A441] font-serif italic">
                 Pure • Natural • Wholesome
@@ -196,8 +196,8 @@ export const Footer: React.FC = () => {
                   </Link>
                 </li>
                 <li>
-                  <Link to="/shop?category=specialty-flours" className="hover:text-[#D9A441] transition-colors">
-                    Aataa (Flour)
+                  <Link to="/shop?category=sandhana-grocery" className="hover:text-[#D9A441] transition-colors">
+                    Sandhana (Grocery)
                   </Link>
                 </li>
                 <li>
@@ -311,7 +311,7 @@ export const Footer: React.FC = () => {
                       {settings.company_name || 'JAGRITI TRADING COMPANY ( MEWAMASALAGHAR)'}
                     </span>
                     <span className="text-white/70 block mt-0.5">
-                      {settings.address || 'HANWANT COLONY GANDHIPURA Balotra -344022'}
+                      {settings.address || 'Sukh Santi Tower, Bhajpa Festival Ke Pass, Manali Fashion Road'}
                     </span>
                   </div>
                 </li>

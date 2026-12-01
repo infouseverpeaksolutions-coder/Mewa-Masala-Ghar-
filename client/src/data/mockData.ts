@@ -75,10 +75,10 @@ export const CATEGORIES_DATA: MockCategory[] = [
     link: '/shop?category=spices-seasonings',
   },
   {
-    id: 'aataa-flour',
-    name: 'Aataa (Flour)',
+    id: 'sandhana-grocery',
+    name: 'Sandhana (Grocery)',
     image: '/categories/flour_aata.jpg',
-    link: '/shop?category=specialty-flours',
+    link: '/shop?category=sandhana-grocery',
   },
 ];
 

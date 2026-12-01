@@ -11,7 +11,7 @@ export const normalizeCatSlug = (slug: string): string => {
   const s = (slug || '').toLowerCase().trim();
   if (s === 'seeds-mixes' || s === 'super-seeds') return 'seeds';
   if (s === 'spices-seasonings' || s === 'pure-spices' || s === 'authentic-spices') return 'spices';
-  if (s === 'specialty-flours' || s === 'flours' || s === 'aata') return 'aataa-flour';
+  if (s === 'specialty-flours' || s === 'flours' || s === 'aata' || s === 'aataa-flour' || s === 'sandhana' || s === 'grocery' || s === 'sandhana-grocery') return 'sandhana-grocery';
   if (s === 'dry-fruits-nuts' || s === 'dry-fruits-combos') return 'dry-fruits';
   return s;
 };

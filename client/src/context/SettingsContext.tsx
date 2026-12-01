@@ -21,7 +21,7 @@ const DEFAULT_SETTINGS: CompanySettings = {
   tagline: 'Pure Indian Goodness, Rooted in Tradition',
   phone: '+91 70717 04506, +91 94603 02825',
   email: 'mewamasalaghar26@gmail.com',
-  address: 'HANWANT COLONY GANDHIPURA BALOTRA (RAJASTHAN) -344022',
+  address: 'Sukh Santi Tower, Bhajpa Festival Ke Pass, Manali Fashion Road',
   gstin: '08BVFPR9012N1Z0',
   fssai: '22226048000212, 22226007002022',
   state_code: '08',

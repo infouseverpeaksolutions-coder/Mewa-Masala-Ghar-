@@ -163,19 +163,26 @@ export const getProducts = async (req: Request, res: Response) => {
 
     if (category) {
       const catSlug = String(category).toLowerCase().trim();
-      const matchedCategory = await prisma.category.findFirst({
+      const sandhanaAliases = ['sandhana-grocery', 'sandhana', 'grocery', 'aataa-flour', 'specialty-flours', 'flours', 'aata'];
+      const slugCandidates = sandhanaAliases.includes(catSlug)
+        ? sandhanaAliases
+        : [
+            catSlug,
+            catSlug.replace('-mixes', '').replace('-seasonings', '').replace('-flours', ''),
+          ];
+
+      const matchedCategories = await prisma.category.findMany({
         where: {
           OR: [
-            { slug: catSlug },
-            { slug: catSlug.replace('-mixes', '').replace('-seasonings', '').replace('-flours', '') },
+            { slug: { in: slugCandidates } },
             { name: { contains: catSlug } },
           ],
         },
         include: { children: { select: { id: true } } },
       });
 
-      if (matchedCategory) {
-        const catIds = [matchedCategory.id, ...matchedCategory.children.map((c) => c.id)];
+      if (matchedCategories.length > 0) {
+        const catIds = matchedCategories.flatMap((c) => [c.id, ...c.children.map((ch) => ch.id)]);
         where.categoryId = { in: catIds };
       } else {
         where.category = { slug: catSlug };

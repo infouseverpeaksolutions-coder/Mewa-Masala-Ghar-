@@ -16,7 +16,7 @@ export const ENV = {
   COMPANY_GSTIN: process.env.COMPANY_GSTIN || '08BVFPR9012N1Z0',
   COMPANY_FSSAI: process.env.COMPANY_FSSAI || '22226048000212, 22226007002022',
   COMPANY_STATE_CODE: process.env.COMPANY_STATE_CODE || '08',
-  COMPANY_ADDRESS: process.env.COMPANY_ADDRESS || 'HANWANT COLONY GANDHIPURA BALOTRA (RAJASTHAN) -344022',
+  COMPANY_ADDRESS: process.env.COMPANY_ADDRESS || 'Sukh Santi Tower, Bhajpa Festival Ke Pass, Manali Fashion Road',
   COMPANY_EMAIL: process.env.COMPANY_EMAIL || 'mewamasalaghar26@gmail.com',
   COMPANY_PHONE: process.env.COMPANY_PHONE || '+91 70717 04506, +91 94603 02825',
   

@@ -14,7 +14,7 @@ async function main() {
     { key: 'phone', value: '+91 70717 04506, +91 94603 02825', group: 'contact' },
     { key: 'email', value: 'mewamasalaghar26@gmail.com', group: 'contact' },
     { key: 'company_name', value: 'Jagriti Trading Company', group: 'general' },
-    { key: 'address', value: 'HANWANT COLONY GANDHIPURA BALOTRA (RAJASTHAN) -344022', group: 'contact' },
+    { key: 'address', value: 'Sukh Santi Tower, Bhajpa Festival Ke Pass, Manali Fashion Road', group: 'contact' },
     { key: 'fssai', value: '22226048000212, 22226007002022', group: 'compliance' },
     { key: 'whatsapp_number', value: '+917071704506', group: 'contact' },
     { key: 'phone_secondary', value: '+91 94603 02825', group: 'contact' },

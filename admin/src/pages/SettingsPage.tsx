@@ -46,7 +46,7 @@ export const SettingsPage: React.FC = () => {
           tagline: d.tagline || 'Pure Indian Goodness, Rooted in Tradition',
           phone: d.phone || '+91 70717 04506, +91 94603 02825',
           email: d.email || 'mewamasalaghar26@gmail.com',
-          address: d.address || 'HANWANT COLONY GANDHIPURA BALOTRA (RAJASTHAN) -344022',
+          address: d.address || 'Sukh Santi Tower, Bhajpa Festival Ke Pass, Manali Fashion Road',
           gstin: d.gstin || '08BVFPR9012N1Z0',
           fssai: d.fssai || '22226048000212, 22226007002022',
           state_code: d.state_code || '08',

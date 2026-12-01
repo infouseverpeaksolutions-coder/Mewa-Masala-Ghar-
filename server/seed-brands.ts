@@ -108,7 +108,7 @@ async function seedBrands() {
     { name: 'Seeds', slug: 'seeds', displayOrder: 2, image: '/banners/hero_slide_seeds.png', description: 'Raw and roasted pumpkin seeds, chia seeds, flax seeds, and sunflower seeds.' },
     { name: 'Makhana', slug: 'makhana', displayOrder: 3, image: '/foods/makhana/makhana_peri_peri.jpg', description: 'Slow-roasted jumbo fox nuts seasoned with artisanal herbs and spices.' },
     { name: 'Spices', slug: 'spices', displayOrder: 4, image: '/categories/combo_packs.jpg', description: 'Authentic stone-ground Indian spices, turmeric, and whole garam masalas.' },
-    { name: 'Aataa (Flour)', slug: 'aataa-flour', displayOrder: 5, image: '/categories/flour_aata.jpg', description: 'Traditional stone-ground whole wheat, multigrain, and specialty nutritious flours.' },
+    { name: 'Sandhana (Grocery)', slug: 'sandhana-grocery', displayOrder: 5, image: '/categories/flour_aata.jpg', description: 'Traditional sandhana, pickles, papad, grains, and daily grocery essentials.' },
   ];
 
   for (const cat of mewaCategories) {

@@ -9,7 +9,7 @@ async function main() {
   const seedsCat = categories.find(c => c.slug === 'seeds') || categories.find(c => c.slug === 'super-seeds');
   const makhanaCat = categories.find(c => c.slug === 'makhana') || categories.find(c => c.slug === 'gourmet-makhana');
   const spicesCat = categories.find(c => c.slug === 'spices') || categories.find(c => c.slug === 'pure-spices');
-  const aataaCat = categories.find(c => c.slug === 'aataa-flour');
+  const aataaCat = categories.find(c => c.slug === 'sandhana-grocery' || c.slug === 'aataa-flour');
 
   const products = await prisma.product.findMany({
     include: { category: true }
@@ -58,8 +58,8 @@ async function main() {
   });
   await prisma.setting.upsert({
     where: { key: 'address' },
-    update: { value: 'HANWANT COLONY GANDHIPURA BALOTRA (RAJASTHAN) -344022' },
-    create: { key: 'address', value: 'HANWANT COLONY GANDHIPURA BALOTRA (RAJASTHAN) -344022' }
+    update: { value: 'Sukh Santi Tower, Bhajpa Festival Ke Pass, Manali Fashion Road' },
+    create: { key: 'address', value: 'Sukh Santi Tower, Bhajpa Festival Ke Pass, Manali Fashion Road' }
   });
 
   console.log(`\n🎉 Completed! Organized ${fixedCount} products into their exact categories, and updated footer settings.`);

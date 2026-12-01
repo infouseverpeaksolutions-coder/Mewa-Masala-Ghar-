@@ -408,7 +408,7 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                 className="w-full px-3.5 py-2.5 bg-[#FAF6EC] border border-[#E6DEC8] rounded-xl font-medium text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#2F5D3A] focus:bg-white"
               >
                 <option value="">-- Select Category (Required) --</option>
-                <optgroup label="Mewa Masala Ghar (Dry Fruits, Seeds, Makhana, Spices, Aataa)">
+                <optgroup label="Mewa Masala Ghar (Dry Fruits, Seeds, Makhana, Spices, Sandhana)">
                   {categoriesList
                     .filter(
                       (c: any) =>
