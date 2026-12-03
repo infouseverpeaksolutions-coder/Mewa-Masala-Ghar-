@@ -78,7 +78,7 @@ export const ShopPage: React.FC = () => {
   const { data: productsData, isLoading } = useQuery({
     queryKey: ['mewa-products', selectedCategory, searchParam, featuredParam, comboParam, selectedSort],
     queryFn: async () => {
-      let url = `/products?store=foods&sort=${selectedSort}`;
+      let url = `/products?store=foods&limit=100&sort=${selectedSort}`;
       if (selectedCategory) url += `&category=${selectedCategory}`;
       if (searchParam) url += `&search=${encodeURIComponent(searchParam)}`;
       if (featuredParam) url += `&featured=true`;

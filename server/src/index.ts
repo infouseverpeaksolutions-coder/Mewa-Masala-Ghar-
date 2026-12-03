@@ -25,20 +25,44 @@ const app = express();
 
 import { UPLOAD_DIR } from './config/upload';
 
+const allowedOrigins = new Set(
+  [
+    ENV.CLIENT_URL,
+    ENV.ADMIN_URL,
+    'https://mewamasalaghar.com',
+    'https://www.mewamasalaghar.com',
+    'https://admin.mewamasalaghar.com',
+    'https://www.admin.mewamasalaghar.com',
+    'http://mewamasalaghar.com',
+    'http://www.mewamasalaghar.com',
+    'http://admin.mewamasalaghar.com',
+    'http://localhost:5173',
+    'http://localhost:5174',
+    'http://localhost:5175',
+    'http://127.0.0.1:5173',
+    'http://127.0.0.1:5174',
+    'http://127.0.0.1:5175',
+  ]
+    .filter(Boolean)
+    .map((u) => u.replace(/\/+$/, ''))
+);
+
 // Security and middleware
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 app.use(
   cors({
-    origin: [
-      ENV.CLIENT_URL,
-      ENV.ADMIN_URL,
-      'http://localhost:5173',
-      'http://localhost:5174',
-      'http://localhost:5175',
-      'http://127.0.0.1:5173',
-      'http://127.0.0.1:5174',
-      'http://127.0.0.1:5175',
-    ],
+    origin: (origin, callback) => {
+      if (!origin) return callback(null, true);
+      const cleanOrigin = origin.replace(/\/+$/, '');
+      if (
+        allowedOrigins.has(cleanOrigin) ||
+        /^https?:\/\/([a-z0-9-]+\.)*mewamasalaghar\.com(:\d+)?$/i.test(cleanOrigin) ||
+        /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(cleanOrigin)
+      ) {
+        return callback(null, true);
+      }
+      return callback(new Error(`Not allowed by CORS: ${origin}`));
+    },
     credentials: true,
   })
 );

@@ -8,6 +8,7 @@ export const getProductsQuerySchema = z.object({
     search: z.string().optional(),
     featured: z.string().optional(),
     bestSeller: z.string().optional(),
+    combo: z.string().optional(),
     dietary: z.string().optional(),
     minPrice: z.string().optional(),
     maxPrice: z.string().optional(),

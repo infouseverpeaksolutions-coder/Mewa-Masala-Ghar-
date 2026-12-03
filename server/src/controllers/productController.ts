@@ -112,6 +112,7 @@ export const getProducts = async (req: Request, res: Response) => {
       search,
       featured,
       bestSeller,
+      combo,
       dietary,
       minPrice,
       maxPrice,
@@ -125,9 +126,10 @@ export const getProducts = async (req: Request, res: Response) => {
     } = req.query;
 
     const pageNum = Math.max(1, parseInt(page as string, 10) || 1);
-    const take = Math.min(100, Math.max(1, parseInt(limit as string, 10) || 20));
+    const take = Math.min(200, Math.max(1, parseInt(limit as string, 10) || 20));
     const skip = (pageNum - 1) * take;
 
+    const andConditions: any[] = [];
     const where: any = {
       isActive: true,
     };
@@ -141,20 +143,24 @@ export const getProducts = async (req: Request, res: Response) => {
       storeStr === 'baby' ||
       storeStr === 'care'
     ) {
-      where.OR = [
-        { brand: { slug: 'jimmi-jaggu' } },
-        { store: { slug: { in: ['jimmi-jaggu', 'baby', 'care'] } } },
-      ];
+      andConditions.push({
+        OR: [
+          { brand: { slug: 'jimmi-jaggu' } },
+          { store: { slug: { in: ['jimmi-jaggu', 'baby', 'care'] } } },
+        ],
+      });
     } else if (
       brandStr === 'mewa-masala-ghar' ||
       storeStr === 'foods' ||
       storeStr === 'mewa-masala-ghar'
     ) {
-      where.OR = [
-        { brand: { slug: 'mewa-masala-ghar' } },
-        { brandId: null, store: { slug: 'foods' } },
-        { store: { slug: 'foods' } },
-      ];
+      andConditions.push({
+        OR: [
+          { brand: { slug: 'mewa-masala-ghar' } },
+          { brandId: null, store: { slug: 'foods' } },
+          { store: { slug: 'foods' } },
+        ],
+      });
     } else if (brand) {
       where.brand = { slug: String(brand) };
     } else if (store) {
@@ -197,6 +203,15 @@ export const getProducts = async (req: Request, res: Response) => {
       where.isBestSeller = true;
     }
 
+    if (combo === 'true') {
+      andConditions.push({
+        OR: [
+          { isCombo: true },
+          { category: { slug: { in: ['combo-packs', 'dry-fruits-combos'] } } },
+        ],
+      });
+    }
+
     const minR = parseFloat((minRating || rating) as string);
     if (!isNaN(minR)) {
       where.rating = { gte: minR };
@@ -204,12 +219,18 @@ export const getProducts = async (req: Request, res: Response) => {
 
     if (search) {
       const searchTerm = String(search).trim();
-      where.OR = [
-        { name: { contains: searchTerm } },
-        { description: { contains: searchTerm } },
-        { ingredients: { contains: searchTerm } },
-        { shortDescription: { contains: searchTerm } },
-      ];
+      andConditions.push({
+        OR: [
+          { name: { contains: searchTerm } },
+          { description: { contains: searchTerm } },
+          { ingredients: { contains: searchTerm } },
+          { shortDescription: { contains: searchTerm } },
+        ],
+      });
+    }
+
+    if (andConditions.length > 0) {
+      where.AND = andConditions;
     }
 
     // Filter variants criteria

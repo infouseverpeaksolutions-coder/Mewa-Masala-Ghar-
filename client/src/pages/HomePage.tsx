@@ -66,7 +66,7 @@ export const HomePage: React.FC = () => {
   const { data: allFoodsData = [], isLoading: allFoodsLoading } = useQuery({
     queryKey: ['home-foods-all'],
     queryFn: async () => {
-      const res = await api.get('/products?store=foods&limit=50');
+      const res = await api.get('/products?store=foods&limit=100');
       return res.data?.data?.products || [];
     },
   });
